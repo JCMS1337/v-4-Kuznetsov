@@ -8,7 +8,7 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import com.example.kuznetsov_v_4.R
 import com.example.kuznetsov_v_4.ui.settings.SettingsActivity
-
+import android.net.Uri
 class HomeActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -26,7 +26,9 @@ class HomeActivity : ComponentActivity() {
             Toast.makeText(this, "Вы онлайн", Toast.LENGTH_SHORT).show()
         }
         findViewById<Button>(R.id.buttonPlace).setOnClickListener {
-            Toast.makeText(this, "Карта скоро будет доступна", Toast.LENGTH_SHORT).show()
+            val gmmIntentUri = Uri.parse("geo:0,0?q=Москва")
+            val mapIntent = Intent(Intent.ACTION_VIEW, gmmIntentUri)
+            startActivity(mapIntent)
         }
     }
 }

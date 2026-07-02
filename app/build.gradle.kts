@@ -6,7 +6,6 @@ android {
     namespace = "com.example.kuznetsov_v_4"
     compileSdk {
         version = release(36) {
-            minorApiLevel = 1
         }
     }
 

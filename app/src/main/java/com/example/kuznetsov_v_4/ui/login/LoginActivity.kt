@@ -7,8 +7,10 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import com.example.kuznetsov_v_4.R
+import com.example.kuznetsov_v_4.data.DBHelper
 import com.example.kuznetsov_v_4.ui.home.HomeActivity
 
 class LoginActivity : ComponentActivity() {
@@ -25,6 +27,8 @@ class LoginActivity : ComponentActivity() {
         val textRegister = findViewById<TextView>(R.id.textRegister)
         val imageTogglePassword = findViewById<ImageView>(R.id.imageTogglePassword)
 
+        val dbHelper = DBHelper(this)
+
         imageTogglePassword.setOnClickListener {
             isPasswordVisible = !isPasswordVisible
             if (isPasswordVisible) {
@@ -38,6 +42,12 @@ class LoginActivity : ComponentActivity() {
         }
 
         buttonLogin.setOnClickListener {
+            val name = editName.text.toString()
+            val password = editPassword.text.toString()
+
+            dbHelper.insertUser(name, password)
+            Toast.makeText(this, "Данные сохранены", Toast.LENGTH_SHORT).show()
+
             startActivity(Intent(this, HomeActivity::class.java))
             finish()
         }
